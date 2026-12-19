@@ -5,14 +5,17 @@ Nhắc lời khi quay video thuyết trình. 17 đoạn, chạy bằng trình du
 ## Mở
 
 - **Trên máy tính:** tải repo về (Code → Download ZIP), giải nén, mở `index.html`.
-- **Trên điện thoại:** bật GitHub Pages một lần: Settings → Pages → Build and deployment → Deploy from a branch → `main` / `(root)` → Save. Đợi khoảng 1 phút rồi mở `https://junenguyen2108.github.io/telepromptasm2leadership/`. Mở một lần khi có mạng thì ra ngoài trời không mạng vẫn dùng được.
+- **Trên điện thoại:** mở `https://junenguyen2108.github.io/telepromptasm2leadership/`. Mở một lần khi có mạng thì ra ngoài trời không mạng vẫn dùng được.
 
 ## Dùng khi quay
 
-1. Chọn tên mình: chỉ còn các đoạn mình có lời, câu của người khác mờ đi để biết lúc nào tới lượt.
+1. Chọn tên mình: chỉ còn các đoạn mình có lời. Mỗi người nói trọn phần của mình, chỉ giao lượt ở chỗ hết phần.
 2. Chọn đoạn, bấm **▶ Chạy** (đếm 3-2-1). Chữ đang đọc được tô vàng.
 3. Đặt chỗ vạch đỏ sát ống kính, mắt sẽ gần như nhìn thẳng máy.
 4. Quay mỗi click một take thì đổi sang **Từng click** (nút `Tự chạy` hoặc phím `C`).
+5. **Theo buổi quay** (ở màn hình đầu): gom sẵn thứ tự quay, gồm phông trắng theo từng người, buổi ngoài trời, thu tiếng.
+6. **📋 Cách quay** (phím `I`): sơ đồ đứng ô nào, chỉ vào đâu, tay làm gì; cảnh AR có thêm cách quay và 4 nhịp.
+7. **Checklist** ở màn hình đầu: tick rồi vẫn giữ sau khi tải lại.
 
 | Phím | Việc |
 |---|---|
@@ -20,6 +23,7 @@ Nhắc lời khi quay video thuyết trình. 17 đoạn, chạy bằng trình du
 | ← → | lùi / tới một click |
 | ↑ ↓ | nhanh / chậm (mặc định 140 từ/phút) |
 | + − | cỡ chữ |
+| I | xem cách quay |
 | R | về đầu đoạn |
 | M | lật gương (cho kính nhắc chữ) |
 | F / H | toàn màn hình / ẩn nút |

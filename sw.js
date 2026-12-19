@@ -1,5 +1,5 @@
 // Mở một lần khi có mạng là dùng được ngoài trời không mạng. Có mạng thì luôn lấy bản mới.
-const CACHE = 'tp-v1';
+const CACHE='tp-v2';
 const FILES = ['./', 'index.html', 'script.js'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
