@@ -5,7 +5,7 @@ Nhắc lời khi quay video thuyết trình. 17 đoạn, chạy bằng trình du
 ## Mở
 
 - **Trên máy tính:** tải repo về (Code → Download ZIP), giải nén, mở `index.html`.
-- **Trên điện thoại:** mở `https://junenguyen2108.github.io/telepromptasm2leadership/`. Mở một lần khi có mạng thì ra ngoài trời không mạng vẫn dùng được.
+- **Trên điện thoại:** mở `https://junenguyen2108.github.io/telepromptasm2leadership/`. Mở một lần khi có mạng thì không có mạng vẫn dùng được.
 
 ## Dùng khi quay
 
@@ -13,8 +13,8 @@ Nhắc lời khi quay video thuyết trình. 17 đoạn, chạy bằng trình du
 2. Chọn đoạn, bấm **▶ Chạy** (đếm 3-2-1). Chữ đang đọc được tô vàng.
 3. Đặt chỗ vạch đỏ sát ống kính, mắt sẽ gần như nhìn thẳng máy.
 4. Quay mỗi click một take thì đổi sang **Từng click** (nút `Tự chạy` hoặc phím `C`).
-5. **Theo buổi quay** (ở màn hình đầu): gom sẵn thứ tự quay, gồm phông trắng theo từng người, buổi ngoài trời, thu tiếng.
-6. **📋 Cách quay** (phím `I`): sơ đồ đứng ô nào, chỉ vào đâu, tay làm gì; cảnh AR có thêm cách quay và 4 nhịp.
+5. **Theo buổi quay** (ở màn hình đầu): gom sẵn thứ tự quay, gồm phông trắng theo từng người và thu tiếng.
+6. **📋 Cách quay** (phím `I`): sơ đồ đứng ô nào, chỉ vào đâu, tay làm gì.
 7. **Checklist** ở màn hình đầu: tick rồi vẫn giữ sau khi tải lại.
 
 | Phím | Việc |
@@ -29,7 +29,9 @@ Nhắc lời khi quay video thuyết trình. 17 đoạn, chạy bằng trình du
 | F / H | toàn màn hình / ẩn nút |
 | Esc | về danh sách |
 
-Nhãn trên đầu cho biết đứng đâu: `Ô 1 · tay TRÁI`, `Ô 3 · tay PHẢI` hoặc `NGOÀI TRỜI`. Ô vàng `✋` là chỗ làm động tác AR.
+Nhãn trên đầu cho biết đứng đâu: `Ô 1 · tay TRÁI`, `Ô 3 · tay PHẢI` hoặc `CẢ 3 xếp dọc` (câu kết). Ô vàng `✋` là chỗ nhắc nhịp: đọc chậm, ngừng, cúi chào.
+
+Phần AR đang tạm bỏ khỏi kịch bản, sẽ quyết định chèn ở đâu sau.
 
 ## Sửa lời
 

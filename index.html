@@ -144,8 +144,6 @@ const all=SCRIPT.filter(s=>s.id!=='intro').flatMap(s=>s.clicks);
 const SESSIONS=[
   ...['J','A','H'].map(w=>({id:'s-'+w,title:'Phông trắng · '+NAMES[w],who:w,note:'Phần quay trên phông trắng',
     clicks:all.filter(c=>c.side!=='O'&&c.lines.some(l=>l.w===w))})),
-  {id:'s-out',title:'Ngoài trời · cả nhóm',who:'',note:'AR5 → AR6 → AR1 → AR10 (AR10 cuối cho đúng nắng chiều)',
-    clicks:['AR5','AR6','AR1','AR10'].flatMap(a=>all.filter(c=>c.ar===a&&c.side==='O'))},
   {id:'s-audio',title:'Thu tiếng mở đầu',who:'',note:'"Yes. You are still needed!" và câu giới thiệu của June',clicks:SCRIPT[0].clicks}];
 
 let cur=SCRIPT[0],group=SCRIPT,words=[],at=0,playing=false,clock=0,credit=0,last=0,counting=0,clickNo=0;
