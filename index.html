@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Teleprompter · Beyond the Leader</title>
+<style>
+:root{--bg:#000;--ink:#fff;--mute:#8b93a7;--line:#1d2232;--J:#8aa2ff;--A:#ffc247;--H:#52dba4;--ALL:#ff8f8f;--red:#e0382c}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+button{font:inherit;color:inherit;background:#141826;border:1px solid #2a3149;border-radius:12px;padding:10px 14px;cursor:pointer}
+button:hover{border-color:#5a6aa8}
+button.on{background:#2946be;border-color:#2946be}
+[hidden]{display:none!important}
+
+/* ---------- menu */
+#menu{max-width:760px;margin:0 auto;padding:24px 16px 60px;height:100%;overflow:auto}
+h1{font-size:26px}
+.sub{color:var(--mute);margin:4px 0 18px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.seg{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-bottom:8px;padding:14px}
+.seg b{flex:1;font-size:17px}
+.seg .n{color:var(--mute);width:26px;text-align:right}
+.seg .t{color:var(--mute);font-variant-numeric:tabular-nums;font-size:14px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-left:3px}
+.help{color:var(--mute);font-size:14px;line-height:1.7;margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+
+/* ---------- prompter */
+#play{position:fixed;inset:0;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:15px;white-space:nowrap;overflow:hidden}
+header .title{color:var(--mute);overflow:hidden;text-overflow:ellipsis;flex:1}
+.chip{border-radius:999px;padding:4px 12px;font-weight:700;background:#1a2033}
+.chip.out,.chip.ar{background:var(--red)}
+#clock{font-variant-numeric:tabular-nums;font-weight:700}
+#stage{position:relative;flex:1;overflow:hidden}
+#scroll{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none;touch-action:pan-y}
+#scroll::-webkit-scrollbar{display:none}
+#text{max-width:18em;margin:0 auto;padding:28vh 5vw 70vh;font-weight:700;line-height:1.36}
+.mirror #text,.mirror #count{transform:scaleX(-1)}
+#guide{position:absolute;left:0;right:0;top:28%;height:0;border-top:2px solid rgba(224,56,44,.55);pointer-events:none}
+#guide::before,#guide::after{content:"";position:absolute;top:-11px;border:10px solid transparent}
+#guide::before{left:0;border-left-color:var(--red)}
+#guide::after{right:0;border-right-color:var(--red)}
+.click{margin-bottom:1em}
+.act{font-size:max(13px,.34em);font-weight:500;color:var(--mute);border-left:3px solid #39415e;padding-left:10px;margin-bottom:.5em;line-height:1.5}
+.act i{font-style:normal;color:var(--ink);font-weight:700;margin-right:8px}
+.line{margin-bottom:.45em}
+.who{display:block;font-size:max(13px,.4em);letter-spacing:.06em;text-transform:uppercase}
+.w{transition:color .12s}
+.w.done{color:#5b6274}
+.w.now{color:#000;background:#ffe45c;border-radius:6px}
+.hand{display:inline-block;font-size:max(12px,.32em);font-weight:700;color:#1b1400;background:#ffc247;border-radius:8px;padding:2px 8px;margin:0 6px 0 0;vertical-align:middle;line-height:1.5}
+.other{opacity:.38;font-size:.66em}
+.end{text-align:center;font-size:.5em;color:var(--mute)}
+.end button{margin-top:14px;font-size:18px}
+#count{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:40vmin;font-weight:800;color:#ffe45c;background:rgba(0,0,0,.45);pointer-events:none}
+footer{display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap;padding:8px 8px max(8px,env(safe-area-inset-bottom));border-top:1px solid var(--line);font-size:15px}
+footer button{min-width:46px}
+#go{min-width:92px;background:#2946be;border-color:#2946be;font-weight:700}
+#wpm{min-width:70px;text-align:center;color:var(--mute)}
+.clean header,.clean footer{display:none}
+.stepping #text{padding-top:6vh;padding-bottom:20vh}
+.stepping #guide{display:none}
+@media (max-width:520px){header{gap:6px;font-size:13px;padding:6px 8px}footer{gap:4px;font-size:13px}footer button,#go{min-width:0;padding:8px 9px}#wpm{min-width:0}header .title{display:none}#clock{margin-left:auto}}
+</style>
+</head>
+<body>
+
+<main id="menu">
+  <h1>Teleprompter · Beyond the Leader</h1>
+  <p class="sub">Chọn người, rồi chọn đoạn sắp quay.</p>
+  <div class="row" id="people"></div>
+  <div id="list"></div>
+  <div class="help">
+    <b>Phím:</b> Space chạy / dừng · ← → lùi / tới một click · ↑ ↓ nhanh / chậm · + − cỡ chữ · R quay lại đầu đoạn · M lật gương · C đổi kiểu chạy · F toàn màn hình · H ẩn nút · Esc về danh sách.<br>
+    <b>Điện thoại:</b> chạm vào chữ để chạy / dừng. Khi đang dừng có thể vuốt tới chỗ muốn đọc lại.<br>
+    <b>Bút trình chiếu:</b> nút tới = chạy / dừng (kiểu từng click: sang click sau), nút lui = về click trước.
+  </div>
+</main>
+
+<div id="play" hidden>
+  <header>
+    <button id="back">☰</button>
+    <span class="chip" id="cid"></span><span class="chip" id="place"></span><span class="chip ar" id="ar"></span>
+    <span class="title" id="title"></span><span id="clock"></span>
+  </header>
+  <div id="stage">
+    <div id="scroll"><div id="text"></div></div>
+    <div id="guide"></div>
+    <div id="count" hidden></div>
+  </div>
+  <footer>
+    <button id="prev" title="Click trước">⏮</button>
+    <button id="go">▶ Chạy</button>
+    <button id="next" title="Click sau">⏭</button>
+    <button id="slow">−</button><span id="wpm"></span><button id="fast">+</button>
+    <button id="small">A−</button><button id="big">A+</button>
+    <button id="mode"></button>
+    <button id="mirror">Gương</button>
+    <button id="full">⛶</button>
+  </footer>
+</div>
+
+<script src="script.js"></script>
+<script>
+const NAMES={J:'June',A:'Ngoc Anh',H:'Khanh Huyen',ALL:'Cả 3'};
+const $=id=>document.getElementById(id);
+const load=()=>{try{return JSON.parse(localStorage.getItem('tp'))||{}}catch{return{}}};
+const set=Object.assign({who:'',wpm:140,size:1,mirror:false,stepping:false},load());
+const save=()=>{try{localStorage.setItem('tp',JSON.stringify(set))}catch{}};
+
+let seg=0,words=[],at=0,playing=false,clock=0,credit=0,last=0,counting=0,clickNo=0;
+
+const mine=l=>!set.who||l.w===set.who||l.w==='ALL';
+const clicksOf=s=>set.stepping&&set.who?s.clicks.filter(c=>c.lines.some(mine)):s.clicks;
+const wordTime=t=>60/set.wpm+(/[.?!]$/.test(t)?.35:/[,:]$/.test(t)?.15:0);
+const length=s=>s.clicks.reduce((a,c)=>a+.6+c.lines.reduce((b,l)=>b+l.t.split(' ').reduce((d,w)=>d+wordTime(w),0),0),0);
+const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+/* ---------- menu */
+function menu(){
+  stop();$('play').hidden=true;$('menu').hidden=false;history.replaceState(null,'',location.pathname+location.search);
+  $('people').innerHTML=[['','Cả nhóm'],['J','June'],['A','Ngoc Anh'],['H','Khanh Huyen']]
+    .map(([k,n])=>`<button data-who="${k}" class="${set.who===k?'on':''}">${n}</button>`).join('');
+  $('list').innerHTML=SCRIPT.map((s,i)=>{
+    const speakers=[...new Set(s.clicks.flatMap(c=>c.lines.map(l=>l.w)))];
+    if(set.who&&!speakers.includes(set.who)&&!speakers.includes('ALL'))return '';
+    return `<button class="seg" data-seg="${i}"><span class="n">${i}</span><b>${esc(s.title)}</b><span>${speakers.map(w=>`<span class="dot" title="${NAMES[w]}" style="background:var(--${w})"></span>`).join('')}</span><span class="t">${mmss(length(s))}</span></button>`;
+  }).join('');
+}
+
+/* ---------- prompter */
+function render(){
+  const s=SCRIPT[seg],list=clicksOf(s);
+  clickNo=Math.min(clickNo,list.length-1);
+  const shown=set.stepping?[list[clickNo]]:list;
+  let html='';
+  shown.forEach(c=>{
+    html+=`<section class="click" data-id="${c.id}"><div class="act"><i>${c.id}</i>${esc(c.act)}</div>`;
+    c.lines.forEach(l=>{
+      const cues={};(l.m||[]).forEach(([i,t])=>(cues[i]=cues[i]||[]).push(t));
+      const chips=i=>(cues[i]||[]).map(t=>`<span class="hand">✋ ${esc(t)}</span>`).join('');
+      const ws=l.t.split(' ');
+      html+=`<p class="line${mine(l)?'':' other'}"><span class="who" style="color:var(--${l.w})">${NAMES[l.w]}</span>`+
+        ws.map((w,i)=>`${chips(i)}<span class="w">${esc(w)}</span>`).join(' ')+chips(ws.length)+'</p>';
+    });
+    html+='</section>';
+  });
+  const nextSeg=SCRIPT[seg+1];
+  if(!set.stepping||clickNo===list.length-1)
+    html+=`<div class="end">Hết đoạn.${nextSeg?`<br><button id="nextseg">Đoạn sau: ${esc(nextSeg.title)} →</button>`:''}</div>`;
+  $('text').innerHTML=html;
+  words=[...$('text').querySelectorAll('.w')];
+  at=0;credit=0;
+  $('title').textContent=s.title;
+  $('wpm').textContent=set.wpm+' từ/ph';
+  $('mode').textContent=set.stepping?'Từng click':'Tự chạy';
+  $('go').hidden=set.stepping;
+  $('mirror').classList.toggle('on',set.mirror);
+  document.body.classList.toggle('mirror',set.mirror);
+  document.body.classList.toggle('stepping',set.stepping);
+  $('text').style.fontSize=Math.max(30,Math.min(innerWidth*.064,innerHeight*.1,70))*set.size+'px';
+  badge(shown[0]);
+}
+function badge(c){
+  if(!c)return;
+  $('cid').textContent=c.id;
+  $('place').textContent=c.place;
+  $('place').classList.toggle('out',c.place==='NGOÀI TRỜI');
+  $('ar').hidden=!c.ar;$('ar').textContent=c.ar;
+}
+function open(i,keepClick){
+  stop();seg=i;if(!keepClick)clickNo=0;clock=0;
+  $('menu').hidden=true;$('play').hidden=false;
+  render();$('scroll').scrollTop=0;show();
+  history.replaceState(null,'','#'+SCRIPT[i].id);
+}
+const readLine=()=>$('stage').clientHeight*.28;
+function topOf(el){return el.getBoundingClientRect().top-$('scroll').getBoundingClientRect().top+$('scroll').scrollTop}
+function scrollTo(el,smooth){$('scroll').scrollTo({top:Math.max(0,topOf(el)-readLine()+el.offsetHeight/2),behavior:smooth?'smooth':'auto'})}
+function show(){$('clock').textContent=mmss(clock)+' / '+mmss(length(SCRIPT[seg]))}
+function paint(){
+  words.forEach((w,i)=>{w.classList.toggle('done',i<at);w.classList.toggle('now',i===at&&(playing||at>0))});
+  const w=words[at];
+  if(w){badge(clicksOf(SCRIPT[seg]).find(c=>c.id===w.closest('.click').dataset.id))}
+}
+
+/* ---------- running */
+function tick(now){
+  if(!playing)return;
+  const dt=Math.min(.1,(now-last)/1000);last=now;credit+=dt;clock+=dt;
+  while(at<words.length){
+    const w=words[at],nxt=words[at+1];
+    let need=wordTime(w.textContent)+(nxt&&nxt.closest('.click')!==w.closest('.click')?.6:0);
+    if(credit<need)break;
+    credit-=need;at++;paint();
+    if(words[at])scrollTo(words[at],true);
+  }
+  show();
+  if(at>=words.length){stop();return}
+  requestAnimationFrame(tick);
+}
+let lock=null;
+async function awake(){try{lock=await navigator.wakeLock.request('screen')}catch{}}
+function run(){playing=true;last=performance.now();$('go').textContent='⏸ Dừng';paint();if(words[at])scrollTo(words[at],true);requestAnimationFrame(tick)}
+function stop(){
+  playing=false;clearInterval(counting);counting=0;$('count').hidden=true;$('go').textContent='▶ Chạy';
+  if(lock){lock.release().catch(()=>{});lock=null}
+}
+function toggle(){
+  if(set.stepping)return step(1);
+  if(playing||counting)return stop();
+  /* if the reader scrolled by hand, carry on from the word on the red line */
+  const y=$('scroll').scrollTop+readLine(),w=words[at];
+  if(w&&Math.abs(topOf(w)+w.offsetHeight/2-y)>w.offsetHeight*1.5){
+    const i=words.findIndex(e=>topOf(e)+e.offsetHeight>=y);at=i<0?0:i;credit=0;
+  }
+  if(at>=words.length){at=0;clock=0}
+  awake();
+  let n=3;$('count').hidden=false;$('count').textContent=n;
+  if(words[at])scrollTo(words[at],true);
+  counting=setInterval(()=>{if(--n){$('count').textContent=n}else{clearInterval(counting);counting=0;$('count').hidden=true;run()}},800);
+}
+function step(d){
+  const list=clicksOf(SCRIPT[seg]);
+  if(set.stepping){
+    const n=clickNo+d;
+    if(n<0){if(seg>0){open(seg-1);clickNo=clicksOf(SCRIPT[seg]).length-1;render()}return}
+    if(n>=list.length){if(seg<SCRIPT.length-1)open(seg+1);return}
+    clickNo=n;render();$('scroll').scrollTop=0;return;
+  }
+  if(!words.length)return;
+  const secs=[...$('text').querySelectorAll('.click')];
+  const cur=secs.indexOf((words[Math.min(at,words.length-1)]).closest('.click'));
+  const to=Math.max(0,Math.min(secs.length-1,cur+d));
+  at=words.indexOf(secs[to].querySelector('.w'));credit=0;paint();scrollTo(words[at],true);
+}
+function restart(){stop();clickNo=0;clock=0;render();$('scroll').scrollTop=0;show()}
+function change(k,v){
+  const id=words[at]&&words[at].closest('.click').dataset.id,keep=at,was=playing;
+  stop();set[k]=v;save();
+  if(k==='stepping'){clickNo=Math.max(0,clicksOf(SCRIPT[seg]).findIndex(c=>c.id===id))}
+  render();
+  if(k!=='stepping'){at=keep;paint();if(words[at])scrollTo(words[at],false)}
+  else{$('scroll').scrollTop=0;if(!set.stepping&&id){const s=$('text').querySelector(`[data-id="${id}"] .w`);if(s){at=words.indexOf(s);paint();scrollTo(s,false)}}}
+  show();if(was&&!set.stepping)run();
+}
+const speed=d=>change('wpm',Math.max(80,Math.min(240,set.wpm+d)));
+const size=d=>change('size',Math.max(.6,Math.min(1.8,+(set.size+d).toFixed(2))));
+const full=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
+
+/* ---------- input */
+$('people').onclick=e=>{const b=e.target.closest('button');if(b){set.who=b.dataset.who;save();menu()}};
+$('list').onclick=e=>{const b=e.target.closest('.seg');if(b)open(+b.dataset.seg)};
+$('text').onclick=e=>{if(e.target.id==='nextseg')return open(seg+1);toggle()};
+$('back').onclick=menu;$('go').onclick=toggle;
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('slow').onclick=()=>speed(-10);$('fast').onclick=()=>speed(10);
+$('small').onclick=()=>size(-.1);$('big').onclick=()=>size(.1);
+$('mode').onclick=()=>change('stepping',!set.stepping);
+$('mirror').onclick=()=>change('mirror',!set.mirror);
+$('full').onclick=full;
+document.querySelectorAll('button').forEach(b=>b.addEventListener('mouseup',()=>b.blur()));
+addEventListener('keydown',e=>{
+  if($('play').hidden||e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key.toLowerCase();
+  const act={' ':toggle,enter:toggle,arrowright:()=>step(1),arrowleft:()=>step(-1),
+    pagedown:()=>set.stepping?step(1):toggle(),pageup:()=>step(-1),
+    arrowup:()=>speed(10),arrowdown:()=>speed(-10),'+':()=>size(.1),'=':()=>size(.1),'-':()=>size(-.1),
+    r:restart,m:()=>change('mirror',!set.mirror),c:()=>change('stepping',!set.stepping),f:full,
+    h:()=>document.body.classList.toggle('clean'),escape:menu}[k];
+  if(act){e.preventDefault();act()}
+});
+addEventListener('resize',()=>{if(!$('play').hidden)change('size',set.size)});
+
+const start=SCRIPT.findIndex(s=>'#'+s.id===location.hash);
+menu();if(start>=0)open(start);
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
