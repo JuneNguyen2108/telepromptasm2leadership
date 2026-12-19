@@ -160,7 +160,7 @@ window.SCRIPT = [
     "lines": [
      {
       "w": "A",
-      "t": "From 3D pilots in 2016 to home textiles in 2025, you've come far. Can Otto repeat that success across both hubs without depending on one leader?"
+      "t": "You've come far since those 2016 pilots. Can Otto repeat that success across both hubs without depending on one leader?"
      }
     ],
     "side": "L",
@@ -335,7 +335,7 @@ window.SCRIPT = [
     "lines": [
      {
       "w": "J",
-      "t": "Would you give a new technician and an experienced pattern maker the same authority? Probably not. Style follows readiness: Direct, Coach, Support, then Delegate."
+      "t": "Would you give a new technician and an experienced pattern maker the same authority? Probably not. Situational leadership says style follows readiness: Direct, Coach, Support, then Delegate."
      }
     ],
     "side": "R",
@@ -545,7 +545,7 @@ window.SCRIPT = [
     "lines": [
      {
       "w": "J",
-      "t": "Shared knowledge sticks: Toyota suppliers' defects fell 50% with Toyota, against 26% with their largest US customer."
+      "t": "Nonaka's lesson: capture, share and embed. Toyota suppliers' defects fell 50% with Toyota, against 26% with their largest US customer."
      }
     ],
     "side": "R",
@@ -563,7 +563,7 @@ window.SCRIPT = [
     "lines": [
      {
       "w": "J",
-      "t": "At week 16, the final decision. Independence should be how Otto operates, not just a successful pilot."
+      "t": "At week 16 we decide, so independence becomes how Otto operates."
      }
     ],
     "side": "R",
@@ -943,7 +943,7 @@ window.SCRIPT = [
     "lines": [
      {
       "w": "H",
-      "t": "88% say their organisation uses AI. But beyond its ability, people were 19 points less likely to be correct. And Deloitte refunded part of a fee over invented references."
+      "t": "88% say their organisation uses AI. But Dell'Acqua found people were 19 points less likely to be correct beyond its ability. And Deloitte refunded part of a fee over invented references."
      }
     ],
     "side": "L",
@@ -1148,7 +1148,7 @@ window.SCRIPT = [
     "lines": [
      {
       "w": "A",
-      "t": "Real cases give us the numbers for our five KPIs."
+      "t": "Our five KPIs come from real cases."
      }
     ],
     "side": "R",
@@ -1262,7 +1262,7 @@ window.SCRIPT = [
     "lines": [
      {
       "w": "A",
-      "t": "No handover without both signatures. It costs about 80 staff hours. At week 16, Otto decides: Go, Adjust or Stop. Expansion is earned, not automatic."
+      "t": "No handover without both signatures. It costs about 80 staff hours. And situational leadership has limits, so we trust demonstrated capability. At week 16, Otto decides: Go, Adjust or Stop. Expansion is earned, not automatic."
      }
     ],
     "side": "R",
